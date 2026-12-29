@@ -52,8 +52,9 @@
   --pool-c: #173f4a;
   --pool-opacity: 0.55;
   --speck: #cfdcf5;
-  --blob-hi: #6aa6ff;
-  --blob-lo: #2f6fe0;
+  --blob-hi: #b3c1ff;
+  --blob-mid: #7f93f2;
+  --blob-lo: #5468d8;
   --blob-eye: #0f1218;
   --focus: #8fbaff;
 
@@ -81,8 +82,9 @@
   --pool-c: #bfe3e6;
   --pool-opacity: 0.7;
   --speck: #6a7a9c;
-  --blob-hi: #6aa6ff;
-  --blob-lo: #2f6fe0;
+  --blob-hi: #b3c1ff;
+  --blob-mid: #7f93f2;
+  --blob-lo: #5468d8;
   --blob-eye: #141822;
   --focus: #2f6fe0;
 }
@@ -94,6 +96,7 @@
 }
 
 html {
+  overflow-x: clip; /* never scroll sideways, even when the blob is off-screen */
   background: var(--ground);
   -webkit-text-size-adjust: 100%;
 }

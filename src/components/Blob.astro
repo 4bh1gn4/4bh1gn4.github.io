@@ -1,5 +1,5 @@
 ---
-// The little blue blob. It rests on "ledges" (any element with data-ledge),
+// Pip, the little blue blob. It rests on "ledges" (any element with data-ledge),
 // naps on the Home couch until the first click or scroll, follows the visitor
 // down the page, can be picked up and thrown, and arrives on every page in its
 // own silly way (set by body[data-entrance]).
@@ -23,8 +23,15 @@ const canopy = [
   "M40 31 L37 60",
   "M76 31 L49 62",
 ].map((d) => ink(d));
+// A hand-drawn paper airplane for the Research entrance (nose points right).
+const plane = ["M4 18 L94 8 L34 30 Z", "M94 8 L30 20 L34 30", "M30 20 L22 36 L34 30"].map((d) => ink(d, { roughness: 0.9 }));
 ---
 
+<svg class="plane" data-plane viewBox="0 0 98 40" width="98" height="40" fill="none" stroke="var(--sketch)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 18 L94 8 L34 30 Z" fill="var(--ground)" stroke="none"></path>
+  <path d="M30 20 L22 36 L34 30 Z" fill="var(--fill)" stroke="none"></path>
+  {plane.map((d) => <path d={d} />)}
+</svg>
 <div class="cord" data-cord aria-hidden="true"></div>
 <div class="blob" data-blob data-state="asleep" data-face="normal" aria-hidden="true">
   <div class="shadow"></div>
@@ -34,43 +41,96 @@ const canopy = [
   </svg>
   <div class="squash">
     <div class="breath">
-      <svg viewBox="0 0 64 56" width="64" height="56">
+      <svg class="pip" viewBox="0 0 64 56" width="64" height="56">
         <defs>
-          <radialGradient id="blob-fill" cx="40%" cy="30%" r="78%">
+          <radialGradient id="pip-fill" cx="36%" cy="24%" r="82%">
             <stop offset="0" stop-color="var(--blob-hi)"></stop>
+            <stop offset=".55" stop-color="var(--blob-mid)"></stop>
             <stop offset="1" stop-color="var(--blob-lo)"></stop>
           </radialGradient>
+          <radialGradient id="pip-rim" cx="50%" cy="38%" r="64%">
+            <stop offset=".72" stop-color="#1b2470" stop-opacity="0"></stop>
+            <stop offset="1" stop-color="#1b2470" stop-opacity=".32"></stop>
+          </radialGradient>
+          <radialGradient id="pip-bulb" cx="38%" cy="36%" r="62%">
+            <stop offset="0" stop-color="#fffbe6"></stop>
+            <stop offset=".5" stop-color="#ffe37e"></stop>
+            <stop offset="1" stop-color="#f0bb3a"></stop>
+          </radialGradient>
+          <filter id="pip-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter>
+          <filter id="pip-glow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="3.2"></feGaussianBlur></filter>
         </defs>
-        <path class="body" d="M8 44 C5 25 14 8 32 8 C50 8 59 25 56 44 C54.5 52 45 55 32 55 C19 55 9.5 52 8 44Z" fill="url(#blob-fill)"></path>
-        <path class="sheen" d="M17 22 C19 16 23 13 28 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".28"></path>
+        <!-- Antenna: perky when awake, drooped with a dim bulb when asleep. -->
+        <g class="antenna">
+          <g class="ant-up">
+            <path d="M41 11 C41 2 46 -5 54 -6" fill="none" stroke="var(--blob-mid)" stroke-width="2.3" stroke-linecap="round"></path>
+            <circle class="glow" cx="55" cy="-6" r="7.5" fill="#ffe37e" filter="url(#pip-glow)"></circle>
+            <circle cx="55" cy="-6" r="4.3" fill="url(#pip-bulb)"></circle>
+            <circle cx="53.6" cy="-7.5" r="1.2" fill="#fff" opacity=".85"></circle>
+          </g>
+          <g class="ant-down">
+            <path d="M41 11 C51 5 59 12 60 23 C61 33 61 40 61.5 45" fill="none" stroke="var(--blob-mid)" stroke-width="2.3" stroke-linecap="round"></path>
+            <circle cx="61.6" cy="48.6" r="3.9" fill="#7b6a48"></circle>
+            <circle cx="60.6" cy="47.4" r="1" fill="#fff" opacity=".25"></circle>
+          </g>
+        </g>
+        <path class="body" d="M7 45 C4 26 14 9 32 9 C50 9 60 26 57 45 C55.5 53 45 55.5 32 55.5 C19 55.5 8.5 53 7 45Z" fill="url(#pip-fill)"></path>
+        <path class="rim" d="M7 45 C4 26 14 9 32 9 C50 9 60 26 57 45 C55.5 53 45 55.5 32 55.5 C19 55.5 8.5 53 7 45Z" fill="url(#pip-rim)"></path>
+        <path class="gloss" d="M14.5 26 C15.5 18.5 20.5 14 27 12.8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".55" filter="url(#pip-soft)"></path>
+        <circle class="gloss" cx="13.6" cy="31" r="1.3" fill="#fff" opacity=".35"></circle>
+        <!-- Shy: little hands resting on the ledge. -->
+        <g class="hands">
+          <ellipse cx="8.5" cy="52.5" rx="6.2" ry="4.2" fill="url(#pip-fill)"></ellipse>
+          <ellipse cx="55.5" cy="52.5" rx="6.2" ry="4.2" fill="url(#pip-fill)"></ellipse>
+        </g>
         <g class="face face-normal">
           <g class="eyes-open">
             <g class="look">
-              <ellipse cx="25" cy="30" rx="3" ry="4.2" fill="var(--blob-eye)"></ellipse>
-              <ellipse cx="39" cy="30" rx="3" ry="4.2" fill="var(--blob-eye)"></ellipse>
-              <circle cx="24" cy="28.4" r="0.9" fill="#fff" opacity=".85"></circle>
-              <circle cx="38" cy="28.4" r="0.9" fill="#fff" opacity=".85"></circle>
+              <circle cx="25" cy="33" r="2.9" fill="var(--blob-eye)"></circle>
+              <circle cx="40" cy="33" r="2.9" fill="var(--blob-eye)"></circle>
+              <circle cx="24" cy="31.9" r="0.9" fill="#fff" opacity=".85"></circle>
+              <circle cx="39" cy="31.9" r="0.9" fill="#fff" opacity=".85"></circle>
             </g>
           </g>
         </g>
         <g class="face face-asleep" fill="none" stroke="var(--blob-eye)" stroke-width="1.6" stroke-linecap="round">
-          <path d="M21.5 31 Q25 33.6 28.5 31"></path>
-          <path d="M35.5 31 Q39 33.6 42.5 31"></path>
+          <path d="M20.5 33 Q24.5 36.4 28.5 33"></path>
+          <path d="M35.5 33 Q39.5 36.4 43.5 33"></path>
         </g>
         <g class="face face-surprised">
-          <ellipse cx="24.5" cy="28.5" rx="3.9" ry="5.4" fill="var(--blob-eye)"></ellipse>
-          <ellipse cx="39.5" cy="28.5" rx="3.9" ry="5.4" fill="var(--blob-eye)"></ellipse>
-          <circle cx="23.2" cy="26.4" r="1.3" fill="#fff" opacity=".9"></circle>
-          <circle cx="38.2" cy="26.4" r="1.3" fill="#fff" opacity=".9"></circle>
+          <circle cx="23.5" cy="31" r="3.2" fill="var(--blob-eye)"></circle>
+          <circle cx="41.5" cy="31" r="3.2" fill="var(--blob-eye)"></circle>
+          <circle cx="22.4" cy="29.8" r="1" fill="#fff" opacity=".9"></circle>
+          <circle cx="40.4" cy="29.8" r="1" fill="#fff" opacity=".9"></circle>
+        </g>
+        <g class="face face-pressed" fill="none" stroke="var(--blob-eye)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 29.5 l5 3.5 l-5 3.5"></path>
+          <path d="M44 29.5 l-5 3.5 l5 3.5"></path>
+        </g>
+        <g class="face face-happy" fill="none" stroke="var(--blob-eye)" stroke-width="1.8" stroke-linecap="round">
+          <path d="M21 34.5 Q25 29 29 34.5"></path>
+          <path d="M36 34.5 Q40 29 44 34.5"></path>
         </g>
         <g class="face face-dead" fill="none" stroke="var(--blob-eye)" stroke-width="1.8" stroke-linecap="round">
-          <path d="M21.5 26.5 l6.5 6.5 M28 26.5 l-6.5 6.5"></path>
-          <path d="M36 26.5 l6.5 6.5 M42.5 26.5 l-6.5 6.5"></path>
+          <path d="M21.5 29.5 l6.5 6.5 M28 29.5 l-6.5 6.5"></path>
+          <path d="M36.5 29.5 l6.5 6.5 M43 29.5 l-6.5 6.5"></path>
         </g>
       </svg>
     </div>
   </div>
-  <svg class="zzz" viewBox="0 0 34 38" width="30" height="34" fill="none" stroke="var(--sketch)" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Little effects around Pip that shouldn't squash with the body. -->
+  <svg class="fx" viewBox="0 0 64 56" width="64" height="56" fill="none" stroke-linecap="round">
+    <g class="fx-alert" stroke="#ffd966" stroke-width="2">
+      <path d="M62 -12 l3.5 -4"></path>
+      <path d="M64.5 -5.5 l5.5 -1.2"></path>
+      <path d="M58 -15.5 l.8 -5.5"></path>
+    </g>
+    <g class="fx-press" stroke="#ffd966" stroke-width="2">
+      <path d="M14 3 l-3 -4.5"></path>
+      <path d="M20 1 l-.8 -5.4"></path>
+    </g>
+  </svg>
+  <svg class="zzz" viewBox="0 0 34 38" width="30" height="34" fill="none" stroke="var(--blob-hi)" stroke-linecap="round" stroke-linejoin="round">
     {zs.map((d, i) => <path class={`z z${i + 1}`} d={d} />)}
   </svg>
 </div>
@@ -111,7 +171,7 @@ const canopy = [
   .squash {
     width: 100%;
     height: 100%;
-    transform-origin: 50% 98%;
+    transform-origin: 0 0;
   }
   .breath {
     width: 100%;
@@ -146,19 +206,27 @@ const canopy = [
     transform: scaleY(0.12);
   }
 
-  /* Faces: one shows at a time. */
-  .face {
+  /* Faces: one shows at a time. Shy reuses the open eyes. */
+  .face,
+  .hands,
+  .ant-down {
     display: none;
   }
   .blob[data-face="normal"] .face-normal,
+  .blob[data-face="shy"] .face-normal,
+  .blob[data-face="shy"] .hands,
   .blob[data-face="surprised"] .face-surprised,
+  .blob[data-face="pressed"] .face-pressed,
+  .blob[data-face="happy"] .face-happy,
   .blob[data-face="dead"] .face-dead {
     display: inline;
   }
-  .blob[data-state="asleep"] .face {
+  .blob[data-state="asleep"] .face,
+  .blob[data-state="asleep"] .ant-up {
     display: none;
   }
-  .blob[data-state="asleep"] .face-asleep {
+  .blob[data-state="asleep"] .face-asleep,
+  .blob[data-state="asleep"] .ant-down {
     display: inline;
   }
   .blob[data-state="asleep"] .breath {
@@ -167,6 +235,55 @@ const canopy = [
   }
   .blob:not([data-face="normal"]) .breath {
     animation: none;
+  }
+
+  /* The antenna leans with Pip's mood (and with --sway while it moves). */
+  .antenna {
+    transform-box: view-box;
+    transform-origin: 41px 11px;
+    transform: rotate(calc(var(--ant, 0deg) + var(--sway, 0deg)));
+    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .blob[data-face="surprised"] {
+    --ant: -30deg;
+  }
+  .blob[data-face="pressed"] {
+    --ant: 16deg;
+  }
+  .blob[data-face="happy"] {
+    --ant: -14deg;
+  }
+  .blob[data-face="dead"] {
+    --ant: 38deg;
+  }
+  .glow {
+    opacity: 0.55;
+    animation: glow 3.2s ease-in-out infinite;
+  }
+  .blob[data-face="dead"] .glow {
+    opacity: 0.12;
+    animation: none;
+  }
+  @keyframes glow {
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  /* Effects. */
+  .fx {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+  }
+  .fx > g {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .blob[data-face="surprised"] .fx-alert,
+  .blob[data-face="pressed"] .fx-press {
+    opacity: 1;
   }
 
   /* Parachute (Home entrance). */
@@ -186,6 +303,30 @@ const canopy = [
     translate: 18px -70px;
     rotate: 24deg;
     transition: opacity 0.9s var(--ease-out), translate 0.9s var(--ease-out), rotate 0.9s var(--ease-out);
+  }
+
+  /* Droplets from the Projects drip-splat. */
+  :global(.droplet) {
+    position: absolute;
+    z-index: 24;
+    border-radius: 50%;
+    background: var(--blob-hi);
+    pointer-events: none;
+  }
+
+  /* Paper airplane (Research entrance). */
+  .plane {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 24;
+    pointer-events: none;
+    opacity: 0;
+    transform-origin: 46% 40%;
+    overflow: visible;
+  }
+  .plane.on {
+    opacity: 1;
   }
 
   /* Bungee cord (Experience entrance). */
@@ -254,7 +395,8 @@ const canopy = [
   }
   @media (prefers-reduced-motion: reduce) {
     .breath,
-    .z {
+    .z,
+    .glow {
       animation: none;
     }
     .z {
@@ -263,6 +405,7 @@ const canopy = [
   }
   @media print {
     .blob,
+    .plane,
     .cord {
       display: none;
     }
@@ -277,6 +420,7 @@ const canopy = [
   const canopyEl = blob.querySelector<SVGElement>(".canopy")!;
   const bodyEl = blob.querySelector<SVGPathElement>(".body")!;
   const cord = document.querySelector<HTMLElement>("[data-cord]")!;
+  const planeEl = document.querySelector<SVGElement>("[data-plane]")!;
   const root = document.documentElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -291,7 +435,7 @@ const canopy = [
     if (sessionStorage.getItem("blobAwake") === "1") awake = true;
   } catch (e) {}
 
-  type Mode = "landed" | "flight" | "dive" | "held" | "free" | "splat" | "gone" | "bungee" | "chute";
+  type Mode = "landed" | "flight" | "dive" | "held" | "free" | "splat" | "gone" | "bungee" | "chute" | "plane" | "drip" | "puddle";
   let mode: Mode = "landed";
   let x = 0, y = 0, vx = 0, vy = 0;
   let ledge: HTMLElement | null = null;
@@ -300,11 +444,44 @@ const canopy = [
   let ground = 0;
   let raf = 0, last = 0;
   let timer = 0; // per-mode clock
-  let splatSide = 0, flat = 0, flatV = 0;
+  let splatSide = -1, flat = 0, flatV = 0, flatTarget = 0, slideV = 0;
   let cordTop = 0, restY = 0, swayPhase = 0, chuteStart = 0;
   let respawn = 0;
+  // Paper airplane: the blob rides from startX to the drop point, then the plane flies off alone.
+  let planeOn = false, pStartX = 0, pX = 0, pY = 0, pVX = 0, pVY = 0, pRot = 0;
+  // Peek and roll.
+  // Drip and splat: extra stretch on top of the squash, springing back to 1.
+  let ex = 1, ey = 1, exV = 0, eyV = 0, pivotTop = false, dripping = false;
+  const ease = (p: number) => 1 - Math.pow(1 - p, 3);
+  const drawPlane = () => {
+    planeEl.style.transform = `translate3d(${pX.toFixed(1)}px, ${pY.toFixed(1)}px, 0) rotate(${pRot.toFixed(2)}deg)`;
+  };
 
-  const setFace = (f: "normal" | "surprised" | "dead") => (blob.dataset.face = f);
+  type Face = "normal" | "surprised" | "dead" | "pressed" | "happy" | "shy";
+  const antenna = blob.querySelector<SVGGElement>(".antenna")!;
+  // Each mood leans the body a little: [width, height] it springs toward.
+  const poses: Partial<Record<Face, [number, number]>> = {
+    pressed: [1.24, 0.72],
+    surprised: [0.94, 1.08],
+    shy: [1.05, 0.88],
+    happy: [0.97, 1.04],
+  };
+  const face = () => blob.dataset.face as Face;
+  let moodTimer = 0;
+  const setFace = (f: Face) => {
+    if (blob.dataset.face === f) return;
+    blob.dataset.face = f;
+    clearTimeout(moodTimer);
+    kick();
+  };
+  // A mood that lasts a moment, then settles back to normal.
+  const flash = (f: Face, ms: number) => {
+    setFace(f);
+    moodTimer = window.setTimeout(() => face() === f && setFace("normal"), ms);
+  };
+  const poseTarget = (): [number, number] =>
+    blob.dataset.state === "asleep" ? [1.14, 0.8] : (poses[face()] ?? [1, 1]);
+  let arriving = false;
 
   // ---------- ledges ----------
   const ledges = () =>
@@ -365,15 +542,20 @@ const canopy = [
   // ---------- drawing ----------
   const render = () => {
     blob.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-    if (mode === "splat") {
-      // Flattened against the wall it hit.
-      squashEl.style.transformOrigin = splatSide < 0 ? "0% 60%" : "100% 60%";
-      squashEl.style.transform = `scale(${(0.64 + flat).toFixed(4)}, ${(1.2 - flat * 0.6).toFixed(4)})`;
-    } else {
-      const s = Math.max(-0.35, Math.min(0.3, squash));
-      squashEl.style.transformOrigin = "50% 98%";
-      squashEl.style.transform = `rotate(${rot.toFixed(2)}deg) scale(${(1 - s * 0.6).toFixed(4)}, ${(1 + s).toFixed(4)})`;
-    }
+    // One continuous transform for every mode, so nothing snaps when the mode changes:
+    // spin about the middle, then squash (about the feet) and flatten (about the wall it hit).
+    const s = Math.max(-0.35, Math.min(0.3, squash));
+    const a = Math.max(-0.2, flat);
+    const sx = (1 - s * 0.6) * (1 - 0.45 * a) * ex;
+    const sy = (1 + s) * (1 + 0.22 * a) * ey;
+    const w = Math.min(1, Math.abs(a));
+    const px = 32 + ((splatSide < 0 ? 5 : 59) - 32) * w;
+    const py = pivotTop ? 8 : 55 + (30 - 55) * w;
+    squashEl.style.transform =
+      `translate(32px, 31px) rotate(${rot.toFixed(2)}deg) translate(-32px, -31px) ` +
+      `translate(${px.toFixed(2)}px, ${py.toFixed(2)}px) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) translate(${(-px).toFixed(2)}px, ${(-py).toFixed(2)}px)`;
+    const sway = mode === "landed" ? 0 : Math.max(-35, Math.min(35, -vx / 45 + (mode === "flight" || mode === "free" ? vy / 60 : 0)));
+    antenna.style.setProperty("--sway", `${sway.toFixed(1)}deg`);
     const grounded = mode === "landed" || mode === "flight";
     const h = grounded ? Math.max(0, ground - y) : 999;
     const k = Math.max(0, 1 - h / 160);
@@ -397,7 +579,10 @@ const canopy = [
     rot = 0;
     spin = 0;
     squashV = -(Math.min(Math.abs(impactVy), 1800) / 1800) * 5.5;
-    if (blob.dataset.face !== "normal") setTimeout(() => mode === "landed" && setFace("normal"), 700);
+    if (arriving) {
+      arriving = false;
+      flash("happy", 1400);
+    } else if (face() !== "normal") setTimeout(() => mode === "landed" && face() !== "shy" && setFace("normal"), 500);
   };
 
   const place = (el: HTMLElement) => {
@@ -447,6 +632,27 @@ const canopy = [
     kick();
   };
 
+  // Little droplets that fly out of a splat.
+  const splash = (cx: number, cy: number) => {
+    for (let i = 0; i < 6; i++) {
+      const d = document.createElement("span");
+      d.className = "droplet";
+      const r = 3 + Math.random() * 3;
+      d.style.cssText = `left:${cx - r}px;top:${cy - r * 2}px;width:${r * 2}px;height:${r * 2}px`;
+      document.body.appendChild(d);
+      const dir = (i < 3 ? -1 : 1) * (20 + Math.random() * 50);
+      const up = 18 + Math.random() * 30;
+      d.animate(
+        [
+          { transform: "translate(0, 0) scale(1)", opacity: 1 },
+          { transform: `translate(${dir * 0.6}px, ${-up}px) scale(.9)`, opacity: 1, offset: 0.45 },
+          { transform: `translate(${dir}px, 4px) scale(.5)`, opacity: 0 },
+        ],
+        { duration: 520 + Math.random() * 200, easing: "cubic-bezier(.2,.7,.4,1)" },
+      ).onfinish = () => d.remove();
+    }
+  };
+
   const vanish = () => {
     mode = "gone";
     ledge = null;
@@ -462,12 +668,14 @@ const canopy = [
   const splat = (side: number) => {
     mode = "splat";
     splatSide = side;
+    x = side < 0 ? scrollX - 5 : scrollX + root.clientWidth - W + 5;
     vx = 0;
     vy = 0;
     timer = 0;
-    flat = -0.24;
-    flatV = 0;
-    rot = 0;
+    flatTarget = 1;
+    flatV = 16; // the smack
+    slideV = 0;
+    rot = ((rot % 360) + 540) % 360 - 180;
     spin = 0;
     setFace("dead");
   };
@@ -480,6 +688,7 @@ const canopy = [
     ledgeOff = null;
     const t = anchor(target);
     blob.classList.add("ready");
+    arriving = true;
     if (reduce) return place(target);
     switch (entrance) {
       case "chute": {
@@ -507,27 +716,29 @@ const canopy = [
         setFace("surprised");
         break;
       }
-      case "cannon": {
-        // Research: fired in from the left side, spinning.
-        const T = 0.85;
-        x = scrollX - 90;
-        y = t.y + 60;
-        vx = (t.x - x) / T;
-        vy = (t.y - y - 0.5 * G * T * T) / T;
-        spin = 720 / T;
-        rot = 0;
-        mode = "flight";
-        setFace("surprised");
+      case "plane": {
+        // Research: rides in on a paper airplane, hops off onto the title, and the plane flies away.
+        mode = "plane";
+        timer = 0;
+        pStartX = scrollX - 180;
+        x = pStartX;
+        y = t.y - 120;
+        planeOn = true;
+        planeEl.classList.add("on");
+        setFace("normal");
         break;
       }
-      case "rocket": {
-        // Projects: shoots up from below the screen like a jack-in-the-box.
+      case "drip": {
+        // Projects: oozes down from the top edge, drips off, splats on the title, then pulls itself back together.
+        mode = "drip";
+        timer = 0;
         x = t.x;
-        y = scrollY + innerHeight + 30;
-        vx = 0;
-        vy = -Math.sqrt(2 * G * (y - t.y + 170));
-        mode = "flight";
-        setFace("surprised");
+        y = scrollY - 30;
+        pivotTop = true;
+        ex = 0.62;
+        ey = 0.5;
+        exV = eyV = 0;
+        setFace("normal");
         break;
       }
       default:
@@ -551,12 +762,28 @@ const canopy = [
       squash = Math.min(0.2, Math.abs(vy) / 4200);
       const t = anchor(ledge);
       ground = t.y;
-      if (vy > 0 && y >= t.y) land(ledge, ledgeOff, vy);
+      if (vy > 0 && y >= t.y) {
+        if (dripping) {
+          dripping = false;
+          ledgeOff = null;
+          x = t.x;
+          y = ground = t.y;
+          mode = "puddle";
+          timer = 0;
+          squash = squashV = 0;
+          rot = 0;
+          ex = 1.9;
+          ey = 0.22;
+          exV = eyV = 0;
+          splash(x + 32, y + FOOT);
+        } else land(ledge, ledgeOff, vy);
+      }
     } else if (mode === "dive") {
       vy += G * dt;
       y += vy * dt;
       squash = Math.min(0.22, Math.abs(vy) / 3600);
     } else if (mode === "held") {
+      if (timer > 0.22 && face() === "pressed") setFace("surprised");
       const k = 1 - Math.exp(-dt * 22);
       const nx = x + (heldX - x) * k;
       const ny = y + (heldY - y) * k;
@@ -573,9 +800,9 @@ const canopy = [
       rot += spin * dt;
       spin *= 0.995;
       squash = Math.min(0.18, Math.abs(vy) / 4600);
-      const left = scrollX;
-      const right = scrollX + root.clientWidth - W;
-      if (x < left || x > right) {
+      const left = scrollX - 5;
+      const right = scrollX + root.clientWidth - W + 5;
+      if ((x < left && vx < 0) || (x > right && vx > 0)) {
         const side = x < left ? -1 : 1;
         if (Math.abs(vx) > 650) splat(side);
         else {
@@ -595,17 +822,21 @@ const canopy = [
       }
       if (mode === "free" && y > scrollY + innerHeight + 60) vanish();
     } else if (mode === "splat") {
-      // Stuck to the wall, then slides down in fits and starts.
-      const a = -260 * flat - 9 * flatV;
-      flatV += a * dt;
-      flat += flatV * dt;
-      if (timer > 0.45) y += (22 + 90 * Math.max(0, Math.sin(timer * 7))) * dt;
-      if (timer > 2.8) {
+      // Stuck to the wall, then a slow, sticky slide down.
+      rot *= Math.exp(-dt * 16);
+      squash *= Math.exp(-dt * 14);
+      if (timer > 0.4) {
+        const target = 16 + 30 * (0.5 - 0.5 * Math.cos((timer - 0.4) * 4.2)) + (timer - 0.4) * 14;
+        slideV += (target - slideV) * Math.min(1, dt * 6);
+        y += slideV * dt;
+      }
+      if (timer > 2.7) {
+        // Peels off the wall and drops away.
+        flatTarget = 0;
         mode = "free";
-        vx = -splatSide * 110;
-        vy = -80;
-        spin = -splatSide * 160;
-        squash = 0;
+        vx = -splatSide * 60;
+        vy = slideV;
+        spin = -splatSide * 110;
       }
       if (y > scrollY + innerHeight + 60) vanish();
     } else if (mode === "bungee") {
@@ -620,6 +851,47 @@ const canopy = [
         vx = 0;
         vy = -240;
       }
+    } else if (mode === "plane" && ledge) {
+      const t = anchor(ledge);
+      const T = 2.6;
+      const p = Math.min(1, timer / T);
+      const k = ease(p);
+      const nx = pStartX + (t.x - pStartX) * k;
+      const ny = t.y - 34 - 86 * (1 - k) + 9 * Math.sin(p * Math.PI * 2.2);
+      const dy = ny - y;
+      x = nx;
+      y = ny;
+      rot = Math.max(-10, Math.min(10, dy * 2));
+      pX = x + 32 - 46;
+      pY = y + FOOT - 15;
+      pRot = rot;
+      if (p >= 1) {
+        // Hop off; the plane carries on, climbing out to the right.
+        pVX = 330;
+        pVY = -110;
+        mode = "flight";
+        vx = 0;
+        vy = -260;
+        rot = 0;
+      }
+    } else if (mode === "drip" && ledge) {
+      // Stretching down from the top edge, wobbling, until the drop lets go.
+      const p = Math.min(1, timer / 1.5);
+      ey = 0.5 + 1.25 * ease(p) + 0.05 * Math.sin(timer * 9) * (1 - p);
+      ex = 0.62 - 0.1 * p;
+      exV = eyV = 0;
+      if (p >= 1) {
+        // Let go: keep the drop where it is on screen while the pivot moves to its feet.
+        y += 47 * (ey - 1);
+        pivotTop = false;
+        dripping = true;
+        mode = "flight";
+        vx = 0;
+        vy = 0;
+      }
+    } else if (mode === "puddle" && ledge) {
+      // A flat splat, a beat of stillness, then it springs back into a blob.
+      if (timer > 1.7) land(ledge, null, 0);
     } else if (mode === "chute" && ledge) {
       const t = anchor(ledge);
       ground = t.y;
@@ -640,8 +912,32 @@ const canopy = [
       squash += squashV * dt;
     }
 
+    if (mode !== "drip" && !(mode === "puddle" && timer < 0.75)) {
+      const [tx, ty] = poseTarget();
+      exV += (170 * (tx - ex) - 9 * exV) * dt;
+      eyV += (170 * (ty - ey) - 9 * eyV) * dt;
+      ex += exV * dt;
+      ey += eyV * dt;
+    } else if (mode === "puddle") {
+      exV = eyV = 0;
+    }
+    flatV += (260 * (flatTarget - flat) - 13 * flatV) * dt;
+    flat += flatV * dt;
+
+    if (planeOn && mode !== "plane") {
+      pVY -= 220 * dt;
+      pX += pVX * dt;
+      pY += pVY * dt;
+      pRot += (Math.atan2(pVY, pVX) * 57.3 - pRot) * Math.min(1, dt * 6);
+      if (pX > scrollX + innerWidth + 40 || pY < scrollY - 120) {
+        planeOn = false;
+        planeEl.classList.remove("on");
+      }
+    }
+    if (planeOn) drawPlane();
     render();
-    const busy = mode !== "landed" || Math.abs(squash) > 0.0015 || Math.abs(squashV) > 0.0015;
+    const [bx, by] = poseTarget();
+    const busy = planeOn || Math.abs(ex - bx) > 0.002 || Math.abs(ey - by) > 0.002 || Math.abs(exV) + Math.abs(eyV) > 0.01 || Math.abs(flat) > 0.002 || Math.abs(flatV) > 0.002 || mode !== "landed" || Math.abs(squash) > 0.0015 || Math.abs(squashV) > 0.0015;
     if (busy && mode !== "gone") raf = requestAnimationFrame(loop);
     else {
       if (mode === "landed") {
@@ -653,7 +949,7 @@ const canopy = [
   };
 
   // ---------- picking up and throwing ----------
-  let heldX = 0, heldY = 0, grabDX = 0, grabDY = 0;
+  let heldX = 0, heldY = 0, grabDX = 0, grabDY = 0, grabT = 0, grabX = 0, grabY = 0, wasLanded = false;
   let samples: { t: number; x: number; y: number }[] = [];
 
   bodyEl.addEventListener("pointerdown", (e) => {
@@ -662,16 +958,32 @@ const canopy = [
     e.stopPropagation();
     wake();
     clearTimeout(respawn);
-    mode = "held";
     spin = 0;
+    flatTarget = 0;
+    if (pivotTop) {
+      y += 47 * (ey - 1);
+      pivotTop = false;
+    }
+    dripping = false;
     grabDX = e.pageX - x;
     grabDY = e.pageY - y;
     heldX = x;
     heldY = y;
     samples = [{ t: performance.now(), x: e.pageX, y: e.pageY }];
-    setFace("surprised");
+    grabT = performance.now();
+    grabX = e.pageX;
+    grabY = e.pageY;
+    wasLanded = mode === "landed" && !!ledge;
+    mode = "held";
+    timer = 0;
+    setFace("pressed");
     blob.classList.remove("chute", "chute-off");
     cord.classList.remove("on");
+    if (planeOn && mode === "plane") {
+      pVX = 520;
+      pVY = -160;
+    }
+    look.style.transform = "";
     root.classList.add("blob-held");
     kick();
     window.addEventListener("pointermove", onDrag);
@@ -691,7 +1003,20 @@ const canopy = [
     window.removeEventListener("pointermove", onDrag);
     root.classList.remove("blob-held");
     if (mode !== "held") return;
-    const a = samples[0], b = samples[samples.length - 1];
+    const last = samples[samples.length - 1];
+    if (wasLanded && ledge && performance.now() - grabT < 350 && Math.hypot(last.x - grabX, last.y - grabY) < 6) {
+      // A quick click is a boop: Pip squishes, then beams.
+      const t = anchor(ledge);
+      x = t.x;
+      y = ground = t.y;
+      mode = "landed";
+      rot = 0;
+      squashV = -2.5;
+      setTimeout(() => face() === "pressed" && flash("happy", 900), 160);
+      kick();
+      return;
+    }
+    const a = samples[0], b = last;
     const dt = Math.max(0.016, (b.t - a.t) / 1000);
     vx = (b.x - a.x) / dt;
     vy = (b.y - a.y) / dt;
@@ -736,12 +1061,42 @@ const canopy = [
   let px = innerWidth / 2, py = innerHeight / 2, lookRaf = 0;
   const aim = () => {
     lookRaf = 0;
+    if (!awake || reduce) return;
     const r = blob.getBoundingClientRect();
     const dx = px - (r.left + 32), dy = py - (r.top + 28);
     const d = Math.hypot(dx, dy) || 1;
     const m = Math.min(1, d / 240) * 2.4;
     look.style.transform = `translate(${((dx / d) * m).toFixed(2)}px, ${((dy / d) * m * 0.8).toFixed(2)}px)`;
   };
+
+  // ---------- dozing ----------
+  // Ten seconds with no one around and Pip nods off where it sits; any interaction wakes it.
+  let lastActive = performance.now();
+  let dozing = false;
+  const rouse = () => {
+    lastActive = performance.now();
+    if (!dozing) return;
+    dozing = false;
+    blob.dataset.state = "awake";
+    squashV = -2;
+    blink(true);
+    kick();
+  };
+  window.setInterval(() => {
+    if (!awake || reduce || dozing || mode !== "landed" || face() !== "normal") return;
+    if (performance.now() - lastActive > 10000) {
+      dozing = true;
+      blob.dataset.state = "asleep";
+      kick();
+    }
+  }, 500);
+  for (const ev of ["pointermove", "pointerdown", "scroll", "wheel", "keydown", "touchstart"])
+    window.addEventListener(ev, rouse, { passive: true, capture: true });
+  // Shy: hovering right over Pip.
+  bodyEl.addEventListener("pointerenter", () => {
+    if (awake && mode === "landed" && face() === "normal") setFace("shy");
+  });
+  bodyEl.addEventListener("pointerleave", () => face() === "shy" && setFace("normal"));
   window.addEventListener("pointermove", (e) => {
     px = e.clientX;
     py = e.clientY;
@@ -758,7 +1113,7 @@ const canopy = [
     clearTimeout(blinkTimer);
     if (reduce) return;
     blinkTimer = window.setTimeout(() => {
-      if (awake && blob.dataset.face === "normal") blink(Math.random() < 0.25);
+      if (awake && ["normal", "shy"].includes(face())) blink(Math.random() < 0.25);
       scheduleBlink();
     }, 2600 + Math.random() * 3800);
   };
@@ -774,7 +1129,9 @@ const canopy = [
     document.dispatchEvent(new CustomEvent("blob:wake"));
     blink(true);
     scheduleBlink();
+    kick();
     setTimeout(() => {
+      arriving = true;
       hop(380);
       setTimeout(onScroll, 450);
     }, 420);
@@ -800,6 +1157,7 @@ const canopy = [
       } catch (err) {}
       blob.dataset.state = "awake";
       mode = "dive";
+      setFace("surprised");
       vy = -420;
       kick();
       setTimeout(() => (location.href = a.href), 420);
@@ -828,6 +1186,7 @@ const canopy = [
     }
     const couch = pick();
     if (!couch) return;
+    [ex, ey] = poseTarget();
     place(couch);
     wakeEvents.forEach(([n, f]) => window.addEventListener(n, f, { passive: true }));
     requestAnimationFrame(() => blob.classList.add("ready"));
