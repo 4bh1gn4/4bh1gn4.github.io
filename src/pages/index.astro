@@ -2,15 +2,23 @@
 import Base from "../layouts/Base.astro";
 import Couch from "../components/Couch.astro";
 import { hasResume, resumeUrl } from "../site";
+import { work, research, leadership, education } from "../content";
+
+const now = [
+  { what: work[0].role, where: work[0].org },
+  { what: "Research assistant", where: research.map((r) => r.org).join(" and ") },
+  { what: leadership[0].role, where: leadership[0].org },
+  { what: "B.S. Computer Science, GPA " + education.gpa, where: "UW Bothell, class of 2028" },
+];
 
 const rooms = [
-  { href: "/experience/", title: "Experience", line: "The jobs I've had and what I worked on." },
-  { href: "/research/", title: "Research", line: "What I've studied and what I found." },
-  { href: "/projects/", title: "Projects", line: "Things I've built to make everyday life easier." },
+  { href: "/experience/", title: "Experience", line: "Six roles, from teaching kids to code to building AI tools." },
+  { href: "/research/", title: "Research", line: "Catching AI-made bug reports, and co-designing a health app with older adults." },
+  { href: "/projects/", title: "Projects", line: "A focus extension, a trip planner, open-source fixes and more." },
 ];
 ---
 
-<Base title="Home" current="home" next={{ href: "/experience/", label: "Experience" }}>
+<Base title="Home" current="home">
   <section class="hero">
     <div class="copy">
       <h1>Hi, I'm Abhigna.</h1>
@@ -35,6 +43,39 @@ const rooms = [
     </div>
     <div class="nook">
       <Couch />
+    </div>
+  </section>
+
+  <section class="now" aria-labelledby="now-title">
+    <h2 id="now-title">Right now</h2>
+    <ul>
+      {
+        now.map((n) => (
+          <li>
+            <span class="what">{n.what}</span>
+            <span class="where">{n.where}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="why" aria-labelledby="why-title">
+    <h2 id="why-title">Why I build</h2>
+    <div class="why-body">
+      <p class="big">
+        Every classroom has a seating chart, even when nobody makes one. In mine, there's always an extra chair.
+      </p>
+      <p>
+        Somewhere around that table is the person I most want to build for: the one who almost didn't come because
+        they'd already decided technology wasn't for them. I recognize that person, but I don't presume to know what
+        they need. So, I ask.
+      </p>
+      <p>
+        That's how I work. At HealthMate we design with older adults, not just for them. At Washington Generators I
+        sat with a teammate until a day of her week turned into a tool. At iCode, "I'm not sure, let's find out" turned
+        out to be the most useful thing I teach.
+      </p>
     </div>
   </section>
 
@@ -101,6 +142,50 @@ const rooms = [
     align-self: center;
   }
 
+  .now {
+    padding: 2rem var(--page-x) 2rem;
+  }
+  .now ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    border-top: 0;
+    gap: 0;
+  }
+  .now li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.6rem 1.5rem 1.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .what {
+    font: 600 1.15rem / 1.3 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .where {
+    color: var(--ink-mute);
+  }
+  .why {
+    display: grid;
+    grid-template-columns: minmax(10rem, 18rem) minmax(0, 44rem);
+    gap: 2rem;
+    padding: 5rem var(--page-x) 2rem;
+  }
+  .why h2 {
+    margin: 0.4rem 0 0;
+  }
+  .why-body p {
+    color: var(--ink-soft);
+    font-size: 1.12rem;
+    line-height: 1.65;
+    margin-top: 1.2rem;
+  }
+  .why-body .big {
+    margin-top: 0;
+    color: var(--ink);
+    font: 500 clamp(1.5rem, 2.6vw, 2.1rem) / 1.3 var(--font-display);
+    letter-spacing: -0.015em;
+  }
   .rooms {
     padding: 4rem var(--page-x) 0;
   }
@@ -160,6 +245,10 @@ const rooms = [
   }
 
   @media (max-width: 860px) {
+    .why {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
     .hero {
       grid-template-columns: 1fr;
       gap: 2rem;

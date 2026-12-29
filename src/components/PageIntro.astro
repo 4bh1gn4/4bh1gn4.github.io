@@ -9,17 +9,12 @@ const { title, line } = Astro.props;
 <section class="intro">
   <h1><span data-ledge data-ledge-x="1" data-ledge-dx="44">{title}</span></h1>
   <p>{line}</p>
-  <div class="soon">
-    <slot>
-      <p>I'm writing this section up from my resume. Check back soon.</p>
-    </slot>
-  </div>
+  <slot />
 </section>
 
 <style>
   .intro {
-    min-height: 62vh;
-    padding: 7rem var(--page-x) 2rem;
+    padding: 7rem var(--page-x) 3.5rem;
   }
   h1 {
     font-size: clamp(3rem, 7vw, 5.75rem);
@@ -35,14 +30,6 @@ const { title, line } = Astro.props;
     font-size: clamp(1.1rem, 1.5vw, 1.35rem);
     color: var(--ink-soft);
     animation: rise 1s 0.1s var(--ease-out) both;
-  }
-  .soon {
-    margin-top: 4rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-    color: var(--ink-mute);
-    max-width: 44rem;
-    animation: rise 1s 0.2s var(--ease-out) both;
   }
   @keyframes rise {
     from {

@@ -3,16 +3,15 @@ import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Backdrop from "../components/Backdrop.astro";
 import Blob from "../components/Blob.astro";
-import NextLink from "../components/NextLink.astro";
+import Contact from "../components/Contact.astro";
 
 interface Props {
   title: string;
   description?: string;
   current: "home" | "experience" | "research" | "projects";
-  next: { href: string; label: string; lead?: string };
 }
 
-const { title, description = "Abhigna: software engineering × product thinking.", current, next } = Astro.props;
+const { title, description = "Abhigna: software engineering × product thinking.", current } = Astro.props;
 // How the blob arrives on each page.
 const entrances = { home: "chute", experience: "bungee", research: "plane", projects: "drip" } as const;
 const pageTitle = current === "home" ? "Abhigna" : `${title} · Abhigna`;
@@ -44,9 +43,36 @@ const pageTitle = current === "home" ? "Abhigna" : `${title} · Abhigna`;
     <Nav current={current} />
     <main id="main">
       <slot />
-      <NextLink href={next.href} label={next.label} lead={next.lead} />
+      <Contact />
     </main>
     <Blob />
+    <!-- Shared pen wobble for the hand-drawn sketches. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="ink-wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" scale="1.6"></feDisplacementMap>
+      </filter>
+    </svg>
+    <script>
+      // Sketches draw themselves on as they scroll into view.
+      const sketches = document.querySelectorAll<SVGElement>("[data-sketch]");
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver(
+          (items) =>
+            items.forEach((it) => {
+              if (it.isIntersecting) {
+                it.target.classList.add("seen");
+                io.unobserve(it.target);
+              }
+            }),
+          { rootMargin: "0px 0px -12% 0px" },
+        );
+        sketches.forEach((s) => {
+          s.classList.add("armed");
+          io.observe(s);
+        });
+      }
+    </script>
   </body>
 </html>
 
