@@ -5,7 +5,7 @@ A general personal site for my technical work.
 Theme throughout: I build tech to help people.
 
 ## Pages (tabs)
-1. **Home**: photo of me, plus an intro:
+1. **Home**: an intro (no photo):
    - Software engineering × product thinking
    - Building for people who think tech isn't for them
    - Making an impact and making people's lives easier with tech
@@ -46,6 +46,5 @@ Content comes from my resume. Claude organizes it during the build.
 8. Later: mobile polish, custom domain
 
 ## Needed from me
-- A photo
 - Resume (text and PDF)
 - The email address to show on the site

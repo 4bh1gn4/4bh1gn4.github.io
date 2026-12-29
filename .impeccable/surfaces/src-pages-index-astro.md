@@ -12,7 +12,7 @@ related_targets: []
 - Job: in one viewport, who Abhigna is, the "tech that helps people" through-line, and the way into the work (Experience) plus the resume.
 - Proof: real roles, research and projects from the resume (not yet supplied). Invent nothing.
 - Constraints: dark default with a light/dark toggle; desktop first, nothing breaks on phones; email link only; all pills have soft rounded corners; reduced-motion fallback for every animation.
-- Open decisions: final intro wording; whether a photo still appears (PLAN.md lists one, the chosen sketch has none); light-mode rendering of the couch sketch and light pools.
+- Open decisions: final intro wording; light-mode rendering of the couch sketch and light pools.
 - Chosen sketch: .impeccable/mocks/decision/blob3.html, plus the user's steer: a white-ink sketched couch on the right where the blob sleeps; a click or scroll wakes it and it moves accordingly.
 
 ## Direction contract

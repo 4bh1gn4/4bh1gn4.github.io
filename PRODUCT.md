@@ -30,7 +30,7 @@ Software engineering × product thinking, aimed at people who think tech isn't f
 
 - Four tabs: Home, Experience (jobs held), Research, Projects. All reachable from a top nav.
 - Every page ends with a subtle link to the next page (Home → Experience → Research → Projects). Never "click here" wording.
-- Home: photo of Abhigna; intro lines covering SWE × product thinking, building for people who think tech isn't for them, and making an impact / making lives easier with tech.
+- Home: no photo (owner decided against one); intro lines covering SWE × product thinking, building for people who think tech isn't for them, and making an impact / making lives easier with tech.
 - Resume PDF download.
 - Contact: plain email link only, no form.
 - Dark mode is the default; visitors can switch with a light/dark toggle.
@@ -40,7 +40,7 @@ Software engineering × product thinking, aimed at people who think tech isn't f
 ## Evidence on Hand
 
 - Content will come from Abhigna's resume, provided during the build. None is in the repo yet.
-- Not yet provided: photo, resume PDF, the email address to display.
+- Not yet provided: resume PDF, the email address to display.
 - Do not invent roles, dates, metrics, project details or testimonials.
 
 ## Product Principles
