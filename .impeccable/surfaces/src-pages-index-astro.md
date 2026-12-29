@@ -12,7 +12,7 @@ related_targets: []
 - Job: in one viewport, who Abhigna is, the "tech that helps people" through-line, and the way into the work (Experience) plus the resume.
 - Proof: real roles, research and projects from the resume (not yet supplied). Invent nothing.
 - Constraints: dark default with a light/dark toggle; desktop first, nothing breaks on phones; email link only; all pills have soft rounded corners; reduced-motion fallback for every animation.
-- Open decisions: final intro wording; light-mode rendering of the couch sketch and light pools.
+- Open decisions: final intro wording.
 - Chosen sketch: .impeccable/mocks/decision/blob3.html, plus the user's steer: a white-ink sketched couch on the right where the blob sleeps; a click or scroll wakes it and it moves accordingly.
 
 ## Direction contract
@@ -30,3 +30,12 @@ SIGNATURE INTERACTION: The blob sleeps (slow breathing squash, closed eyes) unti
 FORM: User-pinned direction refined over four rounds. seed: none (pinned): "a blob that falls through the pages no arms or legs, has cute eyes", "claudes icon is subtle but cute", "a little couch, and hes sleeping. and when the user clicks or scrolls he wakes up and moves accordingly", "drawn like a sketch with white ink". Earlier rolls used seed:a8e0e4048602e726.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
+
+## Build decisions (recorded after the first finish review)
+
+- The "Software engineering × product thinking" kicker pill moved to a muted display line directly under the headline. The craft floor bans eyebrows above headings.
+- The Next link sits at the end of each page, not at the bottom-left of the first viewport. Per STORY and SIGNATURE INTERACTION, the blob dives through the next-page link at the page end, so the link has to be where the scroll ends.
+- Home gained a "Have a look around" list (Experience, Research, Projects). Per SIGNATURE INTERACTION ("resting on section edges"), it gives the blob ledges to land on between the hero and the Next link, and it gives recruiters a second, scannable way into the three pages.
+- Light mode: the couch sketch switches to dark ink on the pale ground (white ink would vanish), and the pools turn pale blue and lilac. Ink stays the material and the colour flips with the paper.
+- Phones: the nav becomes two rows inside one soft-cornered panel, so every item stays visible.
+- Resume links render only once public/resume.pdf exists, so there's never a dead link.
